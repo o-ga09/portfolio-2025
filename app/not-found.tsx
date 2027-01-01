@@ -5,7 +5,7 @@ import { Home, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-secondary-light to-secondary flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-pink-100 via-secondary-light to-secondary flex items-center justify-center p-4">
       <div className="max-w-md w-full text-center space-y-8">
         {/* キャラクター画像 */}
         <div className="relative">
@@ -13,7 +13,7 @@ export default function NotFound() {
             {/* 装飾的な背景円 */}
             <div className="absolute inset-0 bg-white/80 rounded-full blur-xl"></div>
             {/* メインの円形背景 */}
-            <div className="absolute inset-4 -inset-x-4 bg-gradient-to-br from-pink-200 to-secondary-light rounded-full"></div>
+            <div className="absolute inset-4 -inset-x-4 bg-linear-to-br from-pink-200 to-secondary-light rounded-full"></div>
             <Image
               src="/main.webp"
               alt="迷子になったキャラクター"
@@ -26,7 +26,7 @@ export default function NotFound() {
 
           {/* 浮遊する要素たち */}
           <div className="absolute -top-2 -right-8 bg-white rounded-full px-4 py-2 shadow-xl animate-bounce">
-            <span className="text-2xl font-bold bg-gradient-to-r from-pink-500 to-secondary bg-clip-text text-transparent">
+            <span className="text-2xl font-bold bg-linear-to-r from-pink-500 to-secondary bg-clip-text text-transparent">
               404
             </span>
           </div>
@@ -65,7 +65,7 @@ export default function NotFound() {
           </Button>
           <Button
             asChild
-            className="bg-gradient-to-r from-pink-400 to-secondary text-white hover:opacity-90 shadow-xl hover:scale-105 transition-all duration-300"
+            className="bg-linear-to-r from-pink-400 to-secondary text-white hover:opacity-90 shadow-xl hover:scale-105 transition-all duration-300"
           >
             <Link href="/search" className="flex items-center gap-2">
               <Search size={20} />

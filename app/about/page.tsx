@@ -31,7 +31,7 @@ export default function About() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
-      <main className="flex-grow py-12 px-4 sm:px-6 md:px-8 lg:py-16">
+      <main className="grow py-12 px-4 sm:px-6 md:px-8 lg:py-16">
         <div className="max-w-5xl w-full mx-auto">
           <h1 className="text-4xl font-bold text-center mb-8 text-primary drop-shadow-md">
             About Me
@@ -40,9 +40,9 @@ export default function About() {
           {/* Bento グリッド */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[minmax(160px,auto)]">
             {/* プロフィール（大タイル） */}
-            <section className="sm:col-span-2 lg:row-span-2 bg-card rounded-2xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-shadow duration-300 flex flex-col">
-              <div className="h-3 bg-gradient-to-r from-pink-400 via-purple-500 to-indigo-500" />
-              <div className="flex-grow flex flex-col items-center justify-center gap-4 p-6">
+            <section className="sm:col-span-2 lg:row-span-2 bg-card rounded-2xl overflow-hidden shadow-xs border border-border hover:shadow-md transition-shadow duration-300 flex flex-col">
+              <div className="h-3 bg-linear-to-r from-pink-400 via-purple-500 to-indigo-500" />
+              <div className="grow flex flex-col items-center justify-center gap-4 p-6">
                 <div className="relative w-40 h-40 rounded-2xl overflow-hidden border-4 border-pink-200 shadow-md">
                   <Image
                     src="/main.webp"
@@ -63,23 +63,23 @@ export default function About() {
             </section>
 
             {/* 自己紹介（ワイドタイル） */}
-            <section className="sm:col-span-2 lg:col-span-2 lg:row-span-2 bg-card rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow duration-300 p-6 flex flex-col">
+            <section className="sm:col-span-2 lg:col-span-2 lg:row-span-2 bg-card rounded-2xl shadow-xs border border-border hover:shadow-md transition-shadow duration-300 p-6 flex flex-col">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">自己紹介</h2>
-              <div className="h-1 w-14 bg-primary rounded mb-4" />
+              <div className="h-1 w-14 bg-primary rounded-sm mb-4" />
               <p className="text-gray-800 dark:text-gray-200 leading-relaxed">
                 バックエンドとして活動しているオーガです。バックエンドはGoを中心に、フロントエンドはReact/Next.jsを得意としています。クラウドインフラの構築や運用も担当しています。趣味は推し活とライブ参戦で、特に山本彩さんの10年来のファンです。休日はゲーム（ゼノブレイド）やアニメ鑑賞を楽しんでいます。新潟出身で日本酒が大好きです。
               </p>
             </section>
 
             {/* スキル（ワイドタイル） */}
-            <section className="sm:col-span-2 bg-card rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow duration-300 p-6">
+            <section className="sm:col-span-2 bg-card rounded-2xl shadow-xs border border-border hover:shadow-md transition-shadow duration-300 p-6">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">スキル</h2>
-              <div className="h-1 w-14 bg-primary rounded mb-4" />
+              <div className="h-1 w-14 bg-primary rounded-sm mb-4" />
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="bg-gradient-to-r from-primary/10 to-secondary/10 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-900 dark:text-white border border-border"
+                    className="bg-linear-to-r from-primary/10 to-secondary/10 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-900 dark:text-white border border-border"
                   >
                     {skill}
                   </span>
@@ -90,7 +90,7 @@ export default function About() {
             {/* 詳細ページへのリンクタイル */}
             <Link
               href="/about/details"
-              className="group bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-6 flex flex-col items-center justify-center text-white"
+              className="group bg-linear-to-br from-purple-500 to-pink-500 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 p-6 flex flex-col items-center justify-center text-white"
             >
               <span className="text-lg font-bold">経歴・詳細</span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm opacity-90 group-hover:gap-2 transition-all">
@@ -116,7 +116,7 @@ export default function About() {
             {infoItems.map((item) => (
               <section
                 key={item.label}
-                className="bg-card rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow duration-300 p-5 flex flex-col justify-center"
+                className="bg-card rounded-2xl shadow-xs border border-border hover:shadow-md transition-shadow duration-300 p-5 flex flex-col justify-center"
               >
                 <span className="text-2xl" aria-hidden>
                   {item.icon}
@@ -131,7 +131,7 @@ export default function About() {
               href="https://x.com/o_ga09"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-pink-100 dark:bg-pink-950/40 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col items-center justify-center gap-2 border border-pink-200 dark:border-pink-900"
+              className="group bg-pink-100 dark:bg-pink-950/40 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 p-5 flex flex-col items-center justify-center gap-2 border border-pink-200 dark:border-pink-900"
               title="Xを見る"
             >
               <svg
@@ -149,7 +149,7 @@ export default function About() {
               href="https://github.com/o-ga09"
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-purple-100 dark:bg-purple-950/40 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 p-5 flex flex-col items-center justify-center gap-2 border border-purple-200 dark:border-purple-900"
+              className="group bg-purple-100 dark:bg-purple-950/40 rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 p-5 flex flex-col items-center justify-center gap-2 border border-purple-200 dark:border-purple-900"
               title="GitHubを見る"
             >
               <span className="text-3xl text-purple-600 group-hover:scale-110 transition-transform">
@@ -160,7 +160,7 @@ export default function About() {
               </span>
             </Link>
             {/* Apple Music（埋め込みタイル） */}
-            <section className="sm:col-span-2 bg-card rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow duration-300 p-4 flex items-center justify-center">
+            <section className="sm:col-span-2 bg-card rounded-2xl shadow-xs border border-border hover:shadow-md transition-shadow duration-300 p-4 flex items-center justify-center">
               <iframe
                 title="Apple Musicで「ラズベリーサマー / 山本彩」を再生"
                 allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"

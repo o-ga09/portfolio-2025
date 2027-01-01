@@ -9,7 +9,7 @@ import Footer from "@/components/section/footer";
 import BlogToc from "@/components/section/blog-toc";
 import BlogShare from "@/components/section/blog-share";
 import Link from "next/link";
-import { Github } from "lucide-react";
+import { GithubIcon } from "@/components/icons/social-icons";
 import markdownToHtml from "zenn-markdown-html";
 import { buildLinkCardMap, renderLinkCard } from "@/lib/link-card";
 import { renderSocialEmbed } from "@/lib/social-embed";
@@ -103,7 +103,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
-      <div className="flex-grow container max-w-5xl mx-auto px-4 py-8">
+      <div className="grow container max-w-5xl mx-auto px-4 py-8">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">
           <article className="max-w-3xl">
             <div className="mb-8">
@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
                   // eslint-disable-next-line @next/next/no-img-element -- 任意のURLを許容するためnext/imageのドメイン許可設定を回避する
                   <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-blue-500 to-indigo-600" />
+                  <div className="w-full h-full bg-linear-to-br from-blue-500 to-indigo-600" />
                 )}
               </div>
 
@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
                   <Link
                     key={tag}
                     href={`/tags/${tag.toLowerCase()}`}
-                    className="bg-secondary/50 text-secondary-foreground hover:bg-secondary text-xs px-2 py-1 rounded transition-colors"
+                    className="bg-secondary/50 text-secondary-foreground hover:bg-secondary text-xs px-2 py-1 rounded-sm transition-colors"
                   >
                     {tag}
                   </Link>
@@ -150,7 +150,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
               </Button>
               <Button asChild variant="outline">
                 <a href={buildEditProposalUrl(post, id)} target="_blank" rel="noopener noreferrer">
-                  <Github className="w-4 h-4" />
+                  <GithubIcon className="w-4 h-4" />
                   GitHubで修正を提案
                 </a>
               </Button>

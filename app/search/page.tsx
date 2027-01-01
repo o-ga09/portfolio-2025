@@ -57,11 +57,11 @@ function SearchContent() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
-      <main className="flex-grow container max-w-4xl mx-auto px-4 py-8">
+      <main className="grow container max-w-4xl mx-auto px-4 py-8">
         <div className="mb-12">
           <h1 className="text-4xl font-bold mb-3 mt-4 text-gray-900 dark:text-white">検索結果</h1>
           <form onSubmit={handleSubmit} className="flex gap-2 mb-8">
-            <div className="relative flex-grow">
+            <div className="relative grow">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-900 dark:text-white/50 w-4 h-4" />
               <Input
                 type="search"
@@ -102,7 +102,7 @@ function SearchContent() {
                       <Link
                         key={tag}
                         href={`/tags/${tag.toLowerCase()}`}
-                        className="text-xs bg-secondary/50 text-secondary-foreground px-2 py-1 rounded hover:bg-secondary/80 transition-colors"
+                        className="text-xs bg-secondary/50 text-secondary-foreground px-2 py-1 rounded-sm hover:bg-secondary/80 transition-colors"
                       >
                         {tag}
                       </Link>

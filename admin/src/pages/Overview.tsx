@@ -25,7 +25,7 @@ function DailyChart({ daily }: { daily: DailyStat[] }) {
             key={d.day}
             className="group relative flex-1 flex flex-col items-center justify-end h-full"
           >
-            <div className="absolute -top-9 hidden group-hover:flex flex-col items-center text-xs bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 rounded px-2 py-1 whitespace-nowrap z-10">
+            <div className="absolute -top-9 hidden group-hover:flex flex-col items-center text-xs bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 rounded-sm px-2 py-1 whitespace-nowrap z-10">
               <span>{d.day}</span>
               <span>
                 {d.views} views / {d.uniques} uniques
