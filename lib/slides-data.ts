@@ -1,8 +1,7 @@
 import { SlideArticle } from "./external-articles";
 import { fetchSpeakerDeckSlides } from "./rss-feed";
 import { BlogPost } from "./blog-data";
-import fs from "fs";
-import path from "path";
+import googleSlidesData from "@/public/slides.json";
 
 // キャッシュに関するインターフェースの定義
 interface CacheData<T> {
@@ -19,29 +18,14 @@ const cache: {
 const CACHE_TTL = 10 * 60 * 1000;
 
 /**
- * Google スライドをJSONファイルから読み込みます
+ * Google スライドの一覧を返します
+ * Workers環境ではファイルシステムから読めないため、JSONをビルド時にバンドルする
  */
 function loadGoogleSlides(): SlideArticle[] {
-  try {
-    const slidesPath = path.join(process.cwd(), "public", "slides.json");
-
-    // ファイルが存在しない場合は空配列を返す
-    if (!fs.existsSync(slidesPath)) {
-      console.log("slides.json not found, returning empty array");
-      return [];
-    }
-
-    const slidesData = fs.readFileSync(slidesPath, "utf-8");
-    const slides = JSON.parse(slidesData) as SlideArticle[];
-
-    return slides.map((slide) => ({
-      ...slide,
-      source: "googleslides" as const,
-    }));
-  } catch (error) {
-    console.error("Error loading Google Slides:", error);
-    return [];
-  }
+  return (googleSlidesData as SlideArticle[]).map((slide) => ({
+    ...slide,
+    source: "googleslides" as const,
+  }));
 }
 
 /**

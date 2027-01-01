@@ -5,12 +5,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio-2025",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2025-03-01",
+  "main": "vinext/server/app-router-entry",
+  // vinextの動作に必要な最小の日付。これより古いと `vars` が process.env に反映されず（2025-04-01〜）、
+  // WeakRef も使えない（2025-05-05〜）
+  "compatibility_date": "2025-05-05",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "binding": "ASSETS",
-    "directory": ".open-next/assets",
   },
   "observability": {
     "enabled": true,

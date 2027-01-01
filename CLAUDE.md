@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクト概要
 
-Next.js 16 (App Router) 製のポートフォリオサイト。Cloudflare Workers (`@opennextjs/cloudflare`) 上にデプロイされる。Aboutページ、ブログ・スライド一覧、タグ検索などを提供する。
+Next.js 16 (App Router) 製のポートフォリオサイト。[vinext](https://github.com/cloudflare/vinext)（ViteベースのNext.js互換実装）でビルドし、Cloudflare Workers上にデプロイされる。Aboutページ、ブログ・スライド一覧、タグ検索などを提供する。
 
 ## よく使うコマンド
 
@@ -20,8 +20,8 @@ Next.js 16 (App Router) 製のポートフォリオサイト。Cloudflare Worker
 - テスト単体実行: `npx vitest run lib/github-alert.test.ts`（テスト名で絞る場合は `npx vitest run -t "<テスト名>"`）
 - テストwatch/UI/カバレッジ: `npm run test:watch` / `npm run test:ui` / `npm run test:coverage`
 - 本番ビルド: `npm run build`（`prebuild` で `scripts/generate-posts.js` と `scripts/generate-icon-base64.js` が先に走る）
-- Cloudflare向けビルド: `npm run build:cloudflare`
-- Cloudflareへのデプロイ/プレビュー: `npm run deploy` / `npm run preview`
+- Cloudflareへのデプロイ: `npm run deploy`
+- Workersのローカル環境での確認: `npm run preview`（ビルドして起動）/ `npm run start`（ビルド済みの `dist/` を起動）
 - Cloudflare型定義の再生成（`cloudflare-env.d.ts`）: `npm run cf-typegen`
 - ブログ記事frontmatterのバリデーション: `npm run validate:posts`
 - 記事本文の日本語文章チェック: `npm run lint:text`（textlint、`contents/**/*.md` 対象）
@@ -40,8 +40,10 @@ Next.js 16 (App Router) 製のポートフォリオサイト。Cloudflare Worker
 
 ### デプロイターゲット（Cloudflare Workers）
 
-- `next build` の出力を `@opennextjs/cloudflare`（設定: `open-next.config.ts`）がWorkers向けに変換し、`wrangler.jsonc` の設定に従って `.open-next/worker.js` をエントリポイントとしてデプロイする。
-- `postbuild` / `copy:contents` スクリプトが `contents/` ディレクトリをビルド成果物側（`.next/standalone` または `.open-next/server-functions/default`）にコピーする。Workers実行環境が記事本文を読めるようにするための処理。
+- `vite build`（設定: `vite.config.ts` の `vinext()` + `@cloudflare/vite-plugin`）が `dist/client`（静的アセット）と `dist/server`（Worker本体と、`wrangler.jsonc` から生成された `wrangler.json`）を出力し、これをデプロイする。
+- D1などのバインディングは `import { env } from "cloudflare:workers"` で参照する。
+- Workers実行環境ではリポジトリのファイルを `fs` で読めない。JSONなどのデータは静的importしてバンドルに含める。
+- `next` パッケージは型定義のために残している（実行時は vinext が `next/*` を提供する）。
 
 ### ディレクトリ構成（主要なもののみ）
 

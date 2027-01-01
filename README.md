@@ -19,7 +19,8 @@
   - Tailwind CSS 4
 
 - **インフラ**
-  - Cloudflare (Deploymentプラットフォーム)
+  - Cloudflare Workers (Deploymentプラットフォーム)
+  - vinext (ViteベースのNext.js互換実装)
   - Node.js 26
 
 - **テスト**

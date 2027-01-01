@@ -1,6 +1,6 @@
-const fs = require("fs");
-const path = require("path");
-const matter = require("gray-matter");
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 
 // OGP画像・OGPタイトルタグとして表示した際に崩れにくい目安の文字数
 const TITLE_MAX_LENGTH = 60;

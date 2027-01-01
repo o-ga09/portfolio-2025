@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const decodedTag = decodeURIComponent(tag);
   const normalizedTag = decodedTag.charAt(0).toUpperCase() + decodedTag.slice(1);
 
-  return generateTagMetadata(tag, normalizedTag);
+  return generateTagMetadata(decodedTag, normalizedTag);
 }
 
 // 動的なルートの生成
@@ -87,7 +87,7 @@ export default async function TagPage({ params }: TagPageProps) {
                     key={t}
                     href={`/tags/${t.toLowerCase()}`}
                     className={`text-xs px-2 py-1 rounded ${
-                      t.toLowerCase() === tag.toLowerCase()
+                      t.toLowerCase() === decodedTag.toLowerCase()
                         ? "bg-primary/20 text-primary font-medium"
                         : "bg-secondary/50 text-secondary-foreground hover:bg-secondary"
                     }`}
@@ -113,7 +113,7 @@ export default async function TagPage({ params }: TagPageProps) {
           <h2 className="text-xl font-semibold mb-4">他のタグを探す</h2>
           <div className="flex flex-wrap gap-2">
             {(await getAllTags())
-              .filter((t) => t.toLowerCase() !== tag.toLowerCase())
+              .filter((t) => t.toLowerCase() !== decodedTag.toLowerCase())
               .slice(0, 10)
               .map((t) => {
                 const displayTag = t.charAt(0).toUpperCase() + t.slice(1);
