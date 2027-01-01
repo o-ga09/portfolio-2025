@@ -57,7 +57,7 @@ export default async function SlidePage({ params }: { params: Promise<{ id: stri
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
-      <div className="flex-grow container max-w-5xl mx-auto px-4 py-8">
+      <div className="grow container max-w-5xl mx-auto px-4 py-8">
         <article>
           <div className="mb-8">
             <h1
@@ -85,7 +85,7 @@ export default async function SlidePage({ params }: { params: Promise<{ id: stri
                 <Link
                   key={tag}
                   href={`/tags/${tag.toLowerCase()}`}
-                  className="bg-secondary/50 text-secondary-foreground text-sm px-3 py-1 rounded hover:bg-secondary transition-colors"
+                  className="bg-secondary/50 text-secondary-foreground text-sm px-3 py-1 rounded-sm hover:bg-secondary transition-colors"
                 >
                   {tag}
                 </Link>

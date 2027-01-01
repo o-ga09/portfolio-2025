@@ -6,6 +6,8 @@
   },
   "rules": {
     "nextjs/no-img-element": "warn",
+    "react/purity": "warn",
+    "react/set-state-in-effect": "warn",
     "jsx-a11y/click-events-have-key-events": "warn",
     "jsx-a11y/no-static-element-interactions": "warn",
     "jsx-a11y/prefer-tag-over-role": "warn"

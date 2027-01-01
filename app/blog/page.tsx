@@ -12,7 +12,7 @@ export default async function BlogPage() {
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
-      <div className="flex-grow">
+      <div className="grow">
         <Blog initialPosts={posts} />
       </div>
       <Footer />

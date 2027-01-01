@@ -18,7 +18,7 @@ export default function Stamp() {
   };
   return (
     <>
-      <div className="bg-pink-100 rounded-full px-5 py-2 text-pink-600 font-medium text-sm transform rotate-3 border border-pink-300 shadow-sm">
+      <div className="bg-pink-100 rounded-full px-5 py-2 text-pink-600 font-medium text-sm transform rotate-3 border border-pink-300 shadow-xs">
         Valid until: ∞
       </div>
       <div

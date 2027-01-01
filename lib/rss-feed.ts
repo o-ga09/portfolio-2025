@@ -118,36 +118,30 @@ export async function fetchExternalArticles(): Promise<ExternalArticle[]> {
       fetchRSSFeed(QIITA_FEED_URL, "Qiita"),
       fetchRSSFeed(ZENN_FEED_URL, "Zenn"),
     ]);
-    const qiitaArticles = qiitaFeed.items.map(
-      (item: RSSItem): ExternalArticle => ({
-        id: `qiita-${item.link.split("/").pop() || ""}`,
-        title: item.title,
-        description:
-          (item.description ?? item["content:encoded"] ?? "")
-            .replace(/<[^>]*>/g, "")
-            .slice(0, 200) + "...",
-        date: new Date(item.pubDate).toISOString().split("T")[0],
-        url: item.link,
-        tags: item.category ?? [],
-        source: "qiita",
-        likes: item.likes,
-      }),
-    );
+    const qiitaArticles = qiitaFeed.items.map((item: RSSItem): ExternalArticle => ({
+      id: `qiita-${item.link.split("/").pop() || ""}`,
+      title: item.title,
+      description:
+        (item.description ?? item["content:encoded"] ?? "").replace(/<[^>]*>/g, "").slice(0, 200) +
+        "...",
+      date: new Date(item.pubDate).toISOString().split("T")[0],
+      url: item.link,
+      tags: item.category ?? [],
+      source: "qiita",
+      likes: item.likes,
+    }));
 
-    const zennArticles = zennFeed.items.map(
-      (item: RSSItem): ExternalArticle => ({
-        id: `zenn-${item.link.split("/").pop() || ""}`,
-        title: item.title,
-        description:
-          (item.description ?? item["content:encoded"] ?? "")
-            .replace(/<[^>]*>/g, "")
-            .slice(0, 200) + "...",
-        date: new Date(item.pubDate).toISOString().split("T")[0],
-        url: item.link,
-        tags: item.category ?? [],
-        source: "zenn",
-      }),
-    );
+    const zennArticles = zennFeed.items.map((item: RSSItem): ExternalArticle => ({
+      id: `zenn-${item.link.split("/").pop() || ""}`,
+      title: item.title,
+      description:
+        (item.description ?? item["content:encoded"] ?? "").replace(/<[^>]*>/g, "").slice(0, 200) +
+        "...",
+      date: new Date(item.pubDate).toISOString().split("T")[0],
+      url: item.link,
+      tags: item.category ?? [],
+      source: "zenn",
+    }));
 
     const allArticles = [...qiitaArticles, ...zennArticles].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),

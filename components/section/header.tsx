@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, Command, Rss, Github, Instagram, Menu, X } from "lucide-react";
+import { Search, Command, Rss, Menu, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import React from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import ThemeToggle from "../theme/theme-toggle";
-import { XIcon } from "../icons/social-icons";
+import { GithubIcon, InstagramIcon, XIcon } from "../icons/social-icons";
 
 // SNS リンク定義
 type SocialLink = {
@@ -17,12 +17,12 @@ type SocialLink = {
 };
 
 const SOCIAL_LINKS: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/o-ga09", icon: Github },
+  { label: "GitHub", href: "https://github.com/o-ga09", icon: GithubIcon },
   { label: "X", href: "https://x.com/o_ga09", icon: XIcon },
   {
     label: "Instagram",
     href: "https://www.instagram.com/o_ga09",
-    icon: Instagram,
+    icon: InstagramIcon,
   },
 ];
 
@@ -193,7 +193,7 @@ export default function Header() {
       {/* モバイルメニューのオーバーレイ */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+          className="fixed inset-0 bg-black/30 backdrop-blur-xs z-40"
           onClick={closeMenu}
           aria-hidden="true"
         />
@@ -206,7 +206,7 @@ export default function Header() {
         }`}
       >
         {/* グラデーション装飾 */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 dark:from-primary/5 dark:to-secondary/5" />
+        <div className="absolute inset-0 bg-linear-to-br from-primary/10 to-secondary/10 dark:from-primary/5 dark:to-secondary/5" />
 
         {/* メニューコンテンツ */}
         <div className="relative z-10">
@@ -284,7 +284,7 @@ export default function Header() {
         </div>
 
         {/* 装飾的な要素 */}
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-primary/5 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-primary/5 to-transparent" />
         <div className="absolute top-20 -left-6 w-12 h-12 bg-accent/20 rounded-full blur-xl" />
         <div className="absolute bottom-40 -right-6 w-16 h-16 bg-secondary/20 rounded-full blur-xl" />
       </div>
@@ -292,13 +292,13 @@ export default function Header() {
       {/* QRコードモーダル（モバイル） */}
       {qrSocial && (
         <div
-          className="md:hidden fixed inset-0 z-[60] flex items-center justify-center p-6"
+          className="md:hidden fixed inset-0 z-60 flex items-center justify-center p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${qrSocial.label} のQRコード`}
         >
           <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/50 backdrop-blur-xs"
             onClick={() => setQrSocial(null)}
             aria-hidden="true"
           />

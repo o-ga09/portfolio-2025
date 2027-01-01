@@ -46,7 +46,7 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
-      <div className="flex-grow container max-w-4xl mx-auto px-4 py-8">
+      <div className="grow container max-w-4xl mx-auto px-4 py-8">
         <div className="mb-8">
           <div className="flex items-center mb-2">
             <span className="text-sm text-muted-foreground mr-2">タグ:</span>

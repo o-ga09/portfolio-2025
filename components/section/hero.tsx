@@ -5,16 +5,16 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative bg-gradient-to-br from-primary/80 to-secondary/80 text-foreground min-h-[85vh] sm:min-h-0">
+    <section className="relative bg-linear-to-br from-primary/80 to-secondary/80 text-foreground min-h-[85vh] sm:min-h-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-32">
         {/* モバイルでは画像を上部に配置 */}
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* 画像セクション - モバイルでは最初に表示 */}
           <div className="flex justify-center lg:justify-end order-1 lg:order-2">
             <div className="relative w-full max-w-[280px] sm:max-w-[320px]">
-              <div className="aspect-square bg-gradient-to-br from-secondary/80 to-primary/80 rounded-full p-3 flex items-center justify-center shadow-xl">
+              <div className="aspect-square bg-linear-to-br from-secondary/80 to-primary/80 rounded-full p-3 flex items-center justify-center shadow-xl">
                 {/* 丸い画像を配置 */}
-                <div className="w-full h-full overflow-hidden rounded-full border-4 border-foreground/30 relative">
+                <div className="w-full h-full overflow-hidden rounded-full border-4 border-border relative">
                   <Image
                     src="/main.webp"
                     alt="o-ga09"
@@ -60,7 +60,7 @@ export default function Hero() {
                 asChild
                 size="default"
                 variant="outline"
-                className="bg-secondary/40 border-accent/90 text-accent-foreground hover:bg-accent/20 hover:border-accent/80 shadow-md font-medium backdrop-blur-sm text-sm sm:text-base"
+                className="bg-secondary/40 border-accent/90 text-accent-foreground hover:bg-accent/20 hover:border-accent/80 shadow-md font-medium backdrop-blur-xs text-sm sm:text-base"
               >
                 <Link href="/about">About me</Link>
               </Button>

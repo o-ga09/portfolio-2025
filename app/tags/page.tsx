@@ -28,7 +28,7 @@ export default async function TagsPage() {
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
-      <div className="flex-grow container max-w-4xl mx-auto px-4 py-8">
+      <div className="grow container max-w-4xl mx-auto px-4 py-8">
         <div className="mb-12">
           <h1 className="text-4xl font-bold mb-3 mt-4 border-b border-border pb-4 text-black dark:text-white">
             タグ一覧
@@ -54,7 +54,7 @@ export default async function TagsPage() {
               <Link
                 key={tag}
                 href={`/tags/${tag.toLowerCase()}`}
-                className="bg-primary/25 hover:bg-primary/35 text-gray-900 dark:text-white font-semibold px-4 py-2 rounded-full transition-colors flex items-center shadow-sm"
+                className="bg-primary/25 hover:bg-primary/35 text-gray-900 dark:text-white font-semibold px-4 py-2 rounded-full transition-colors flex items-center shadow-xs"
               >
                 <span>{tag}</span>
                 <span className="ml-2 bg-primary/80 text-gray-900 dark:text-white text-xs px-2 py-0.5 rounded-full font-bold">

@@ -1,0 +1,21 @@
+name: Verify Actions lockfile
+
+# paths で絞ると、必須チェックにしたときに対象外のPRが待機状態のままになるため、常に実行する
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1

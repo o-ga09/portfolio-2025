@@ -39,7 +39,7 @@ function NumberReel({ value, className = "" }: { value: number; className?: stri
         return (
           <div
             key={i}
-            className="overflow-hidden flex-shrink-0"
+            className="overflow-hidden shrink-0"
             style={{ height: "1em", width: "0.9em" }}
           >
             <div
@@ -69,7 +69,7 @@ export default function RecapPage() {
   const year = params?.year ?? "2025";
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#3b0764] to-[#7c2dff] text-white py-20 px-6">
+    <main className="min-h-screen bg-linear-to-br from-[#0f172a] via-[#3b0764] to-[#7c2dff] text-white py-20 px-6">
       <div className="max-w-6xl mx-auto">
         <header className="text-center mb-12">
           <h2 className="text-sm tracking-widest text-indigo-200/80 mb-3">RECAP</h2>

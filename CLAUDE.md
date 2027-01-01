@@ -8,14 +8,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクト概要
 
-Next.js 15 (App Router) 製のポートフォリオサイト。Cloudflare Workers (`@opennextjs/cloudflare`) 上にデプロイされる。Aboutページ、ブログ・スライド一覧、タグ検索などを提供する。
+Next.js 16 (App Router) 製のポートフォリオサイト。Cloudflare Workers (`@opennextjs/cloudflare`) 上にデプロイされる。Aboutページ、ブログ・スライド一覧、タグ検索などを提供する。
 
 ## よく使うコマンド
 
 - 開発サーバー起動: `npm run dev`
 - Lint: `npm run lint`（自動修正: `npm run lint:fix`、oxlint使用）
 - フォーマット: `npm run format`（チェックのみ: `npm run format:check`、oxfmt使用）
-- 型チェック: `npm run typecheck`（`tsc --noEmit`、`typescript-native` パッケージ経由）
+- 型チェック: `npm run typecheck`（`tsc --noEmit`、TypeScript 7）
 - テスト全実行: `npm test`（`vitest run --passWithNoTests`）
 - テスト単体実行: `npx vitest run lib/github-alert.test.ts`（テスト名で絞る場合は `npx vitest run -t "<テスト名>"`）
 - テストwatch/UI/カバレッジ: `npm run test:watch` / `npm run test:ui` / `npm run test:coverage`

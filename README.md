@@ -13,14 +13,14 @@
 ## 💻 技術スタック
 
 - **フロントエンド**
-  - React 19.0.0
-  - TypeScript 5.0.0
-  - Next.js 15.3.2
-  - Tailwind CSS 3.3.0
+  - React 19
+  - TypeScript 7
+  - Next.js 16
+  - Tailwind CSS 4
 
 - **インフラ**
   - Cloudflare (Deploymentプラットフォーム)
-  - Node.js 20.12.0
+  - Node.js 26
 
 - **テスト**
   - Vitest

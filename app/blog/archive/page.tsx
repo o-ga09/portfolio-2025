@@ -27,7 +27,7 @@ export default async function BlogArchivePage() {
   return (
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
-      <div className="flex-grow container max-w-4xl mx-auto px-4 py-8">
+      <div className="grow container max-w-4xl mx-auto px-4 py-8">
         <div className="mb-12">
           <h1 className="text-4xl font-bold mb-2 mt-4 border-b border-border pb-4 text-gray-900 dark:text-white">
             ブログアーカイブ
@@ -91,7 +91,7 @@ export default async function BlogArchivePage() {
                       <Link
                         key={tag}
                         href={`/tags/${tag.toLowerCase()}`}
-                        className="bg-secondary/50 text-secondary-foreground text-xs px-2 py-1 rounded hover:bg-secondary transition-colors"
+                        className="bg-secondary/50 text-secondary-foreground text-xs px-2 py-1 rounded-sm hover:bg-secondary transition-colors"
                       >
                         {tag}
                       </Link>

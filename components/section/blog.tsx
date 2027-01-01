@@ -64,7 +64,7 @@ export default function Blog({ initialPosts }: BlogProps) {
               >
                 <article className="bg-card rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 h-full flex flex-col">
                   <div
-                    className="h-48 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center relative overflow-hidden transform-gpu"
+                    className="h-48 bg-linear-to-br from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-700 flex items-center justify-center relative overflow-hidden transform-gpu"
                     style={{
                       viewTransitionName: `blog-image-${post.id}`,
                       contain: "layout paint",
@@ -74,7 +74,7 @@ export default function Blog({ initialPosts }: BlogProps) {
                       {getEmojiForPost(post.id)}
                     </span>
                   </div>
-                  <div className="p-6 flex-grow flex flex-col">
+                  <div className="p-6 grow flex flex-col">
                     <div className="flex items-center mb-2 text-xs text-muted-foreground space-x-2">
                       <time dateTime={post.date}>{post.date}</time>
                       {post.type !== "blog" && (
@@ -122,14 +122,14 @@ export default function Blog({ initialPosts }: BlogProps) {
                     >
                       {post.title}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 flex-grow">
+                    <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 grow">
                       {truncateText(post.description, 50)}
                     </p>
                     <div className="flex flex-wrap gap-2 mt-auto">
                       {post.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="bg-secondary/50 text-secondary-foreground text-xs px-2 py-1 rounded"
+                          className="bg-secondary/50 text-secondary-foreground text-xs px-2 py-1 rounded-sm"
                         >
                           {tag}
                         </span>

@@ -207,7 +207,7 @@ export default function AboutDetails() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
-      <main className="flex-grow container mx-auto py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8">
+      <main className="grow container mx-auto py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8">
         <div className="max-w-5xl mx-auto">
           {/* ナビゲーションリンク */}
           <div className="mb-10">
@@ -279,7 +279,7 @@ export default function AboutDetails() {
                   <div className="space-y-3">
                     {qualifications_tech.map((qual, index) => (
                       <div key={index} className="flex items-start">
-                        <div className="flex-shrink-0 h-5 w-5 rounded-full bg-yellow-400 mt-1"></div>
+                        <div className="shrink-0 h-5 w-5 rounded-full bg-yellow-400 mt-1"></div>
                         <div className="ml-3">
                           <p className="font-medium text-gray-900 dark:text-white">{qual.name}</p>
                           <p className="text-xs text-muted-foreground">{qual.year}</p>
@@ -302,7 +302,7 @@ export default function AboutDetails() {
                     {qualifications_other.length > 0 ? (
                       qualifications_other.map((qual, index) => (
                         <div key={index} className="flex items-start">
-                          <div className="flex-shrink-0 h-5 w-5 rounded-full bg-yellow-400 mt-1"></div>
+                          <div className="shrink-0 h-5 w-5 rounded-full bg-yellow-400 mt-1"></div>
                           <div className="ml-3">
                             <p className="font-medium text-gray-900 dark:text-white">{qual.name}</p>
                             <p className="text-xs text-muted-foreground">{qual.year}</p>
@@ -344,7 +344,7 @@ export default function AboutDetails() {
                       .filter((skill) => skill.type === "backend")
                       .map((skill, index) => (
                         <div key={index} className="flex items-start">
-                          <div className="flex-shrink-0 h-5 w-5 rounded-full bg-indigo-400 mt-1"></div>
+                          <div className="shrink-0 h-5 w-5 rounded-full bg-indigo-400 mt-1"></div>
                           <div className="ml-3 w-full">
                             <span className="font-medium text-gray-900 dark:text-white">
                               {skill.name}
@@ -378,7 +378,7 @@ export default function AboutDetails() {
                       .filter((skill) => skill.type === "frontend")
                       .map((skill, index) => (
                         <div key={index} className="flex items-start">
-                          <div className="flex-shrink-0 h-5 w-5 rounded-full bg-indigo-400 mt-1"></div>
+                          <div className="shrink-0 h-5 w-5 rounded-full bg-indigo-400 mt-1"></div>
                           <div className="ml-3 w-full">
                             <p className="font-medium text-gray-900 dark:text-white">
                               {skill.name}{" "}
@@ -420,7 +420,7 @@ export default function AboutDetails() {
                   <ul className="space-y-3 list-disc list-inside text-gray-900 dark:text-white">
                     {hobbies.map((hobby, index) => (
                       <div key={index} className="flex items-start">
-                        <div className="flex-shrink-0 h-5 w-5 rounded-full bg-purple-400 mt-1"></div>
+                        <div className="shrink-0 h-5 w-5 rounded-full bg-purple-400 mt-1"></div>
                         <div className="ml-3">
                           <p className="font-medium text-gray-900 dark:text-white">{hobby.title}</p>
                           <p className="text-sm text-muted-foreground">{hobby.description}</p>
@@ -438,7 +438,7 @@ export default function AboutDetails() {
                   <div className="space-y-4">
                     {others.map((other, index) => (
                       <div key={index} className="flex items-start">
-                        <div className="flex-shrink-0 h-5 w-5 rounded-full bg-purple-400 mt-1"></div>
+                        <div className="shrink-0 h-5 w-5 rounded-full bg-purple-400 mt-1"></div>
                         <div className="ml-3">
                           <p className="font-medium text-gray-900 dark:text-white">{other.title}</p>
                           <p className="text-sm text-muted-foreground">{other.description}</p>
@@ -460,7 +460,7 @@ export default function AboutDetails() {
               <div className="space-y-6">
                 {products.map((product, index) => (
                   <div key={index} className="flex items-start">
-                    <div className="flex-shrink-0 h-5 w-5 rounded-full bg-blue-400 mt-1"></div>
+                    <div className="shrink-0 h-5 w-5 rounded-full bg-blue-400 mt-1"></div>
                     <div className="ml-3">
                       <p className="font-medium text-gray-900 dark:text-white">{product.name}</p>
                       <p className="text-sm text-muted-foreground">{product.description}</p>
@@ -597,7 +597,7 @@ export default function AboutDetails() {
           <div className="mt-12 text-center">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary/80 to-secondary hover:from-primary hover:to-secondary/80 text-primary-foreground font-medium rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-linear-to-r from-primary/80 to-secondary hover:from-primary hover:to-secondary/80 text-primary-foreground font-medium rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
             >
               <svg
                 className="w-5 h-5"

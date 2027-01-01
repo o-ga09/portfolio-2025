@@ -17,7 +17,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-error-light via-error to-error-dark flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-error-light via-error to-error-dark flex items-center justify-center p-4">
       <div className="max-w-md w-full text-center space-y-8">
         {/* キャラクター画像 */}
         <div className="relative">
