@@ -1,5 +1,5 @@
 import "server-only";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { env } from "cloudflare:workers";
 
 export interface PageStat {
   path: string;
@@ -32,7 +32,6 @@ function dayRangeClause(year?: string): { clause: string; param?: string } {
 }
 
 export async function getPageStats(year?: string): Promise<PageStat[]> {
-  const { env } = getCloudflareContext();
   const { clause, param } = dayRangeClause(year);
 
   const viewsQuery = env.DB.prepare(
@@ -58,7 +57,6 @@ export async function getPageStats(year?: string): Promise<PageStat[]> {
 }
 
 export async function getOverviewStats(year?: string): Promise<OverviewStats> {
-  const { env } = getCloudflareContext();
   const { clause, param } = dayRangeClause(year);
   const day = today();
 
@@ -87,7 +85,6 @@ export async function getOverviewStats(year?: string): Promise<OverviewStats> {
 }
 
 export async function getDailyStats(days: number): Promise<DailyStat[]> {
-  const { env } = getCloudflareContext();
   const since = new Date();
   since.setDate(since.getDate() - (days - 1));
   const sinceDay = since.toISOString().slice(0, 10);

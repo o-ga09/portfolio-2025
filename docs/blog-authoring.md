@@ -65,7 +65,7 @@ npm run dev                      # devサーバーを起動 (すでに起動中�
 `http://localhost:3000/blog` で一覧に表示されること、`http://localhost:3000/blog/<slug>` で詳細ページが正しく表示されることを確認してください。
 
 `public/posts.json` は `.gitignore` 対象のビルド生成物なので、コミットする必要はありません
-（`npm run build` / `npm run build:cloudflare` の `prebuild` で自動生成されます）。
+（`npm run build` / `npm run deploy` では自動生成されます）。
 
 ## 5. PRを作成する
 

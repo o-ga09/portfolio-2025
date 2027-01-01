@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { env } from "cloudflare:workers";
 
 const MAX_PATH_LENGTH = 512;
 
@@ -41,7 +41,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "invalid path" }, { status: 400 });
   }
 
-  const { env } = getCloudflareContext();
   const day = today();
   const ip = getClientIp(request);
   const userAgent = request.headers.get("user-agent") ?? "unknown";

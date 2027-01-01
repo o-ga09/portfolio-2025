@@ -1,6 +1,6 @@
-const fs = require("fs");
-const path = require("path");
-const matter = require("gray-matter");
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 
 // contentsディレクトリからマークダウンファイルを読み込んでJSONに変換
 function generatePostsJson() {

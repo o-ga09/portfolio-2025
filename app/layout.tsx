@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// 生成済みHTMLはWorkerのメモリに保持される。外部フィードやOGPの取得に失敗した結果が
+// 残り続けないよう、RSSフィードのキャッシュ（lib/rss-feed.ts）と同じ10分で再生成する。
+export const revalidate = 600;
+
 export const metadata: Metadata = generateHomeMetadata();
 
 export default function RootLayout({

@@ -10,7 +10,7 @@ import BlogToc from "@/components/section/blog-toc";
 import BlogShare from "@/components/section/blog-share";
 import Link from "next/link";
 import { GithubIcon } from "@/components/icons/social-icons";
-import markdownToHtml from "zenn-markdown-html";
+import { markdownToHtml } from "@/lib/zenn-markdown";
 import { buildLinkCardMap, renderLinkCard } from "@/lib/link-card";
 import { renderSocialEmbed } from "@/lib/social-embed";
 import { extractGithubAlerts, renderGithubAlerts } from "@/lib/github-alert";

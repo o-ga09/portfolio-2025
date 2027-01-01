@@ -18,7 +18,8 @@
   "ignorePatterns": [
     "node_modules",
     ".next",
-    ".open-next",
+    "dist",
+    ".vinext",
     ".wrangler",
     "coverage",
     "cloudflare-env.d.ts",
