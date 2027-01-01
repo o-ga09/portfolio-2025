@@ -47,6 +47,7 @@ next-env.d.ts
 
 # Generated files
 /public/posts.json
+/public/og/
 
 screenshots/
 

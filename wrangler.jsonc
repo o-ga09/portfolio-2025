@@ -12,6 +12,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "binding": "ASSETS",
+    // プリレンダー結果の内部ファイルを直接配信させず、必ずWorkerを通す
+    "run_worker_first": ["/_vinext/static-cache/*"],
   },
   "observability": {
     "enabled": true,

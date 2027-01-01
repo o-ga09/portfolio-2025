@@ -15,9 +15,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// 生成済みHTMLはWorkerのメモリに保持される。外部フィードやOGPの取得に失敗した結果が
-// 残り続けないよう、RSSフィードのキャッシュ（lib/rss-feed.ts）と同じ10分で再生成する。
-export const revalidate = 600;
+// ページはビルド時に生成し、静的アセットから配信する（vite.config.ts の staticAssetsAdapter）。
+// このキャッシュは書き込めないため、期限を設けると期限切れ後はアクセスのたびに再生成が走り、
+// WorkersのCPU時間制限を超えてしまう。外部フィードの更新は再デプロイで反映する。
+export const revalidate = false;
 
 export const metadata: Metadata = generateHomeMetadata();
 

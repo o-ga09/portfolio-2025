@@ -6,6 +6,8 @@ import Header from "@/components/section/header";
 import Footer from "@/components/section/footer";
 import Link from "next/link";
 
+const APP_URL = process.env.NEXT_PUBLIC_FRONT_URL || "http://localhost:3000";
+
 // 静的パスを生成
 export async function generateStaticParams() {
   const slides = await getAllSlides();
@@ -29,6 +31,15 @@ export async function generateMetadata({
     };
   }
 
+  // ビルド時に生成したOG画像（scripts/generate-og-images.js）
+  const ogImage = {
+    url: `${APP_URL}/og/slides/${id}.png`,
+    type: "image/png",
+    width: 1200,
+    height: 630,
+    alt: slide.title,
+  };
+
   return {
     title: slide.title,
     description: slide.description,
@@ -37,11 +48,13 @@ export async function generateMetadata({
       description: slide.description,
       type: "website",
       url: `/slides/${id}`,
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: slide.title,
       description: slide.description,
+      images: [ogImage],
     },
   };
 }

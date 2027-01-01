@@ -14,9 +14,9 @@ describe("generateBlogPostMetadata", () => {
     expect(JSON.stringify(metadata.twitter?.images)).toContain("/blog/thumb.webp");
   });
 
-  it("thumbnailがなければ自動生成のOGP画像を使う", () => {
+  it("thumbnailがなければビルド時に生成したOGP画像を使う", () => {
     const metadata = generateBlogPostMetadata(post, "my-post");
 
-    expect(JSON.stringify(metadata.openGraph?.images)).toContain("/blog/my-post/opengraph-image");
+    expect(JSON.stringify(metadata.openGraph?.images)).toContain("/og/blog/my-post.png");
   });
 });

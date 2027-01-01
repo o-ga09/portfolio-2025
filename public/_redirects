@@ -1,0 +1,2 @@
+/blog/:id/opengraph-image /og/blog/:id.png 301
+/slides/:id/opengraph-image /og/slides/:id.png 301
