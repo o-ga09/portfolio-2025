@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "generate": "node scripts/generate-posts.js && node scripts/generate-icon-base64.js",
+    "generate": "node scripts/generate-posts.js && node scripts/generate-icon-base64.js && node scripts/generate-og-images.js",
     "prebuild": "npm run generate",
     "build": "vite build",
     "start": "wrangler dev --config dist/server/wrangler.json",

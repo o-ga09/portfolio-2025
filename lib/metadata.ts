@@ -103,8 +103,8 @@ export function generateBlogPostMetadata(
   },
   id: string,
 ): Metadata {
-  // 記事専用のサムネイルがあれば優先し、なければ動的OG画像のURLを使用
-  const ogImageUrl = post.thumbnail ?? `${APP_URL}/blog/${id}/opengraph-image`;
+  // 記事専用のサムネイルがあれば優先し、なければビルド時に生成したOG画像（scripts/generate-og-images.js）を使用
+  const ogImageUrl = post.thumbnail ?? `${APP_URL}/og/blog/${id}.png`;
 
   return generateSiteMetadata({
     title: post.title,

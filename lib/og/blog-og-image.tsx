@@ -1,40 +1,14 @@
-import { getPostById } from "@/lib/blog-data-edge";
 import { ImageResponse } from "next/og";
+import type { BlogPost } from "@/lib/blog-data";
 import { ICON_BASE64 } from "@/lib/icon-base64";
 
-export const alt = "Blog Post OG Image";
-export const size = {
+const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/png";
 
-export default async function Image({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const post = await getPostById(id);
-
-  if (!post) {
-    return new ImageResponse(
-      <div
-        style={{
-          fontSize: 48,
-          background: "linear-gradient(to bottom right, #1e293b, #334155)",
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "white",
-        }}
-      >
-        記事が見つかりません
-      </div>,
-      {
-        ...size,
-      },
-    );
-  }
-
+// ビルド時に scripts/generate-og-images.js から呼ばれる（Worker上では実行しない）
+export function renderBlogOgImage(post: BlogPost): ImageResponse {
   return new ImageResponse(
     <div
       style={{
@@ -145,8 +119,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             <img
               src={ICON_BASE64}
               alt="o-ga"
-              width="60"
-              height="60"
+              width={60}
+              height={60}
               style={{
                 borderRadius: "50%",
               }}

@@ -36,11 +36,15 @@ Next.js 16 (App Router) 製のポートフォリオサイト。[vinext](https://
   - **`.md` を追加/編集しただけでは `npm run dev` に反映されない。** `node scripts/generate-posts.js` を手動実行してから確認する。手順の詳細は `docs/blog-authoring.md` を参照。
   - `public/posts.json` はビルド生成物であり `.gitignore` 対象。コミット不要。
 - 外部記事（Qiita/Zenn）とスライド（Speaker Deck）はブログ一覧に統合表示される。フィードURLは `lib/external-articles.ts` に定義され、`lib/rss-feed.ts` がRSS/Atomをパースする（10分キャッシュ）。Googleスライドは自動取得できないため `public/slides.json` を手動編集して登録する。
-- `lib/blog-data.ts` が通常のデータ取得ロジック、`lib/blog-data-edge.ts` はRSS feed依存を持たない軽量版で、Edge/Node.js制約が厳しいコンテキスト（例: `app/blog/[id]/opengraph-image.tsx`）から使い分けて呼ばれる。
+- OGP画像は `scripts/generate-og-images.js` が `lib/og/` のテンプレートから `public/og/` にPNGを生成する（`npm run generate` に含まれる。コミット不要）。画像生成はWorkersのCPU時間制限を超えるため、`opengraph-image.tsx` などで実行時に生成しない。
 
 ### デプロイターゲット（Cloudflare Workers）
 
 - `vite build`（設定: `vite.config.ts` の `vinext()` + `@cloudflare/vite-plugin`）が `dist/client`（静的アセット）と `dist/server`（Worker本体と、`wrangler.jsonc` から生成された `wrangler.json`）を出力し、これをデプロイする。
+- ページはビルド時にすべて生成し（`prerender: true`）、静的アセットから配信する（`staticAssetsAdapter`）。リクエストごとのレンダリングでCPU時間制限を超えるのを防ぐため。
+  - 外部記事・スライド・リンクカードの内容はビルド時点のもので、更新には再デプロイが必要。
+  - このキャッシュは書き込めないので、ページに `revalidate` の秒数を設定しない（期限切れ後、アクセスのたびに再生成が走る）。
+  - 動的ルートを追加するときは `generateStaticParams` を用意する。
 - D1などのバインディングは `import { env } from "cloudflare:workers"` で参照する。
 - Workers実行環境ではリポジトリのファイルを `fs` で読めない。JSONなどのデータは静的importしてバンドルに含める。
 - `next` パッケージは型定義のために残している（実行時は vinext が `next/*` を提供する）。
@@ -48,7 +52,7 @@ Next.js 16 (App Router) 製のポートフォリオサイト。[vinext](https://
 ### ディレクトリ構成（主要なもののみ）
 
 - `app/`: Next.js App Router。`app/blog`, `app/slides`, `app/tags/[tag]`, `app/recap/[year]`, `app/about/details` などがページ。`app/api/feed`（RSS配信）と `app/api/search`（検索API）がAPI Route。
-- `lib/`: データ取得・変換ロジック（上記の `blog-data*`, `markdown-loader.ts`, `external-articles.ts`, `rss-feed.ts`, `slides-data.ts`, `toc.ts`, `metadata.ts`, `github-alert.ts` など）。
+- `lib/`: データ取得・変換ロジック（上記の `blog-data.ts`, `markdown-loader.ts`, `external-articles.ts`, `rss-feed.ts`, `slides-data.ts`, `toc.ts`, `metadata.ts`, `github-alert.ts` など）。
 - `components/`: `section/`（ページ内セクション単位）, `ui/`（shadcn/ui系プリミティブ）, `icons/`, `item/`, `theme/`。
 - `contents/`: ブログ記事のMarkdownソース（Git管理対象、ビルド生成物ではない）。
 - `scripts/`: ビルド前処理・バリデーション用Node.jsスクリプト。
