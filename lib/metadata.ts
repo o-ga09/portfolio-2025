@@ -99,11 +99,12 @@ export function generateBlogPostMetadata(
     description: string;
     tags: string[];
     date: string;
+    thumbnail?: string;
   },
   id: string,
 ): Metadata {
-  // 動的OG画像のURLを使用
-  const ogImageUrl = `${APP_URL}/blog/${id}/opengraph-image`;
+  // 記事専用のサムネイルがあれば優先し、なければ動的OG画像のURLを使用
+  const ogImageUrl = post.thumbnail ?? `${APP_URL}/blog/${id}/opengraph-image`;
 
   return generateSiteMetadata({
     title: post.title,

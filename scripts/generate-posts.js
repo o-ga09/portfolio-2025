@@ -36,6 +36,7 @@ function generatePostsJson() {
       date,
       content,
       image: data.image || undefined,
+      thumbnail: data.thumbnail || undefined,
       tags: data.topics || data.tags || [],
       type: "blog",
     };

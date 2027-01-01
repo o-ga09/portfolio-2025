@@ -23,6 +23,7 @@ export interface BlogPost {
   date: string;
   content?: string;
   image?: string;
+  thumbnail?: string; // OGP用の画像（未指定なら自動生成）
   tags: string[];
   type?: "blog" | "qiita" | "zenn" | "speakerdeck" | "googleslides";
   url?: string;
